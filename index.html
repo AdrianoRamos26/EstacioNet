@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estácio Net</title>
+    <link rel="stylesheet" href="css/net.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/906/906175.png" alt="logo">
+            <span>Estácio Net</span>
+        </div>
+        
+
+        <div class="menu-toggle" id="mobile-menu">
+
+        </div>
+
+        <nav class="menu">
+            <a href="login/login.html">Login</a>
+            <a href="suporte/suporte.html">Suporte</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>
+            Conecte-se com alunos da Estácio<br>
+            e compartilhe experiências acadêmicas
+        </h1>
+
+        <p>
+            Crie uma conta e compartilhe suas fotos, mensagens e muito mais.
+        </p>
+
+        <a href="cadastro/cadastro.html" class="btn">Criar Conta</a>
+    </main>
+
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const menu = document.querySelector('.menu');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            menu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suporte - Estácio Net</title>
+    <link rel="stylesheet" href="../css/suporte.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/906/906175.png" alt="logo">
+            <span>Estácio Net</span>
+        </div>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav class="menu" id="nav-menu">
+            <a href="../index.html">Voltar</a>
+            <a href="../login/login.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <form class="form">
+            <h2>Suporte</h2>
+            <input type="text" placeholder="Seu nome" required>
+            <input type="email" placeholder="Seu e-mail" required>
+            <input type="text" placeholder="Assunto" required>
+            <textarea placeholder="Descreva seu problema..." required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+    </main>
+
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - UltraBuscaX</title>
+
+    <link rel="stylesheet" href="../css/cadastro.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/906/906175.png" alt="logo">
+        <span>Estácio Net</span>
+    </div>
+
+    <div class="menu-toggle" id="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav class="menu" id="nav-menu">
+        <a href="../login/login.html">Login</a>
+        <a href="../ajuda/ajuda.html">Ajuda</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+<form class="form" id="formCadastro">
+
+    <h2>Criar Conta</h2>
+
+    <p style="
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+    font-size: 0.9rem;">
+
+        Preencha os dados abaixo
+
+    </p>
+
+    <input
+    id="nome"
+    type="text"
+    placeholder="Digite seu nome"
+    required>
+
+    <input
+    id="email"
+    type="email"
+    placeholder="Digite seu e-mail"
+    required>
+
+    <input
+    id="senha"
+    type="password"
+    placeholder="Digite sua senha"
+    required>
+
+    <input
+    id="confirmarSenha"
+    type="password"
+    placeholder="Confirme sua senha"
+    required>
+
+    <button type="submit">
+        Criar Conta
+    </button>
+
+    <p id="mensagem" style="margin-top:10px;"></p>
+
+    <div style="margin-top: 20px; font-size: 0.85rem;">
+
+        <span style="color: rgba(255,255,255,0.6);">
+            Já tem uma conta?
+        </span>
+
+        <a
+        href="../login/login.html"
+        style="
+        color:#fff;
+        text-decoration:none;
+        font-weight:bold;
+        margin-left:5px;">
+
+            Faça Login
+
+        </a>
+
+    </div>
+
+</form>
+
+</main>
+
+<script>
+
+const form =
+document.getElementById("formCadastro");
+
+const mensagem =
+document.getElementById("mensagem");
+
+const API_URL =
+"https://ultrabuscax-1.onrender.com";
+
+form.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const nome =
+    document.getElementById("nome").value;
+
+    const email =
+    document.getElementById("email").value;
+
+    const senha =
+    document.getElementById("senha").value;
+
+    const confirmarSenha =
+    document.getElementById("confirmarSenha").value;
+
+    if(senha !== confirmarSenha){
+
+        mensagem.style.color = "red";
+
+        mensagem.innerText =
+        "As senhas não coincidem!";
+
+        return;
+
+    }
+
+    mensagem.style.color = "#fff";
+
+    mensagem.innerText =
+    "Criando conta...";
+
+    try{
+
+        const response = await fetch(
+            `${API_URL}/api/register`,
+            {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    nome: nome,
+
+                    email: email,
+
+                    password: senha
+
+                })
+
+            }
+        );
+
+        const data =
+        await response.json();
+
+        if(response.ok){
+
+            localStorage.setItem(
+                "nomeUsuario",
+                nome
+            );
+
+            localStorage.setItem(
+                "emailUsuario",
+                email
+            );
+
+            mensagem.style.color =
+            "#00ff88";
+
+            mensagem.innerText =
+            "Conta criada com sucesso! 🚀";
+
+            setTimeout(() => {
+
+                window.location.href =
+                "../login/login.html";
+
+            }, 1500);
+
+        }
+
+        else{
+
+            mensagem.style.color =
+            "red";
+
+            mensagem.innerText =
+            data.message ||
+            "Erro ao cadastrar";
+
+        }
+
+    }
+
+    catch(err){
+
+        console.log(err);
+
+        mensagem.style.color =
+        "red";
+
+        mensagem.innerText =
+        "Erro ao conectar com servidor";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
